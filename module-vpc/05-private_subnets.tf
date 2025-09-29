@@ -1,0 +1,13 @@
+resource "aws_subnet" "private_subnet" {
+  count      = var.create_subnet ? var.countsub : 0
+  vpc_id     = aws_vpc.vpc-main.id
+  cidr_block = "10.0.${count.index + 100}.0/24"
+
+  tags = {
+    Name        = "${var.environment}-private-subnet-${count.index + 1}"
+    Environment = var.environment
+  }
+}
+
+
+
